@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block main %}
+<div class="toolbar">
+    <h1>Categories</h1>
+    <a class="button" href="/create_category/">Create category</a>
+</div>
+
+<div class="categories-grid">
+    {% for i in categories %}
+        <article class="category-card">
+            <h2>{{ i.name }}</h2>
+            <div class="actions">
+                <a class="button secondary" href="/update_category/{{ i.id }}">Update</a>
+                <a class="button danger" href="/delete_category/{{ i.id }}">Delete</a>
+            </div>
+        </article>
+    {% endfor %}
+</div>
+{% endblock %}

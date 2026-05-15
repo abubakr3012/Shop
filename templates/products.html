@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block main %}
+<div class="toolbar">
+    <h1>Products</h1>
+    <a class="button" href="/create_product/">Create Product</a>
+</div>
+
+<div class="products-grid">
+    {% for i in products %}
+        <article class="product-card">
+            {% if i.image %}
+                <img src="{{ i.image.url }}" alt="{{ i.name }}">
+            {% else %}
+                <div class="product-placeholder">No image</div>
+            {% endif %}
+            <div class="product-info">
+                <h2>{{ i.name }}</h2>
+                <p class="meta"><b>Price:</b> {{ i.price }}</p>
+                <p class="meta"><b>Category:</b> {{ i.category }}</p>
+                <div class="actions">
+                    <a class="button secondary" href="/update_product/{{ i.id }}">Update</a>
+                    <a class="button danger" href="/delete_product/{{ i.id }}">Delete</a>
+                </div>
+            </div>
+        </article>
+    {% endfor %}
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card"><b>Count of products</b>{{ stats.product_cnt }}</div>
+    <div class="stat-card"><b>Expensive product</b>{{ stats.expensive_product }}</div>
+    <div class="stat-card"><b>Cheap product</b>{{ stats.cheap_product }}</div>
+    <div class="stat-card"><b>Avg of products</b>{{ stats.avg_products }}</div>
+</div>
+{% endblock %}

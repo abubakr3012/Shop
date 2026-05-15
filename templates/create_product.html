@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block main %}
+<form class="form-card" action="" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <h1>Create product</h1>
+    <div class="field">
+        <label for="name">Name</label>
+        <input type="text" name="name" placeholder="Name" id="name">
+    </div>
+    <div class="field">
+        <label for="price">Price</label>
+        <input type="number" name="price" placeholder="Price" id="price">
+    </div>
+    <div class="field">
+        <label for="category">Category</label>
+        <select name="category" id="category">
+            {% for i in categories %}
+                <option value="{{ i.id }}">{{ i.name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="field">
+        <label for="image">Image</label>
+        <input type="file" name="image" id="image">
+    </div>
+    <button type="submit">Save</button>
+</form>
+{% endblock %}
